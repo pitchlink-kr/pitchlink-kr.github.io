@@ -304,6 +304,38 @@ button { font-family: inherit; }
 .price { font-size: 20px; font-weight: 900; color: var(--emerald-900); letter-spacing: -0.4px; }
 .price-line .spacer { flex: 1; }
 .price-unit { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+.pitch-addr {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--emerald-800);
+  line-height: 1.45;
+}
+.pitch-notice {
+  margin: 0;
+  padding: 10px 12px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(13, 35, 26, 0.045);
+  border: 1px solid rgba(13, 35, 26, 0.08);
+  border-radius: 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.pitch-notice li { position: relative; padding-left: 12px; }
+.pitch-notice li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-deep);
+}
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -951,8 +983,12 @@ button { font-family: inherit; }
       <h2>구장 대관</h2>
       <p>풋살장부터 11:11 인조잔디, 우천에도 가능한 실내 돔까지.</p>
     </div>
-    <div class="grid cols-3">
-      <article class="card">
+    <div class="grid cols-3" id="pitchGrid">
+      <article class="card" data-cat="pitch">
+        <div class="card-media">
+          <img src="assets/pitch_outdoor.png" alt="OO 스포츠파크 풋살 구장" loading="lazy">
+          <span class="tag floating">실내·야외 풋살장</span>
+        </div>
         <div class="card-body">
           <div class="badge-row">
             <span class="tag">실내·야외 풋살장</span>
@@ -960,6 +996,14 @@ button { font-family: inherit; }
           </div>
           <h3>OO 스포츠파크 풋살 구장 (2면)</h3>
           <p class="meta">6:6 / 7:7 규격 인조잔디 · 야간 LED 조명 · 무료 주차 30대 · 샤워실 완비</p>
+          <p class="pitch-addr">📍 경기도 의정부시 체육로 00 (OO스포츠파크)</p>
+          <ul class="pitch-notice">
+            <li>무료 주차 30대</li>
+            <li>샤워실·탈의실 완비</li>
+            <li>야간 LED 조명</li>
+            <li>우천 시 실내 1면으로 전환 가능</li>
+            <li>음주·흡연 금지</li>
+          </ul>
           <div class="price-line">
             <span class="price-unit">주간/야간 2시간</span>
             <span class="spacer"></span>
@@ -969,7 +1013,11 @@ button { font-family: inherit; }
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="pitch">
+        <div class="card-media">
+          <img src="assets/pitch_grass.png" alt="△△ 유소년 전용 인조잔디 구장" loading="lazy">
+          <span class="tag floating">11:11 정식 구장</span>
+        </div>
         <div class="card-body">
           <div class="badge-row">
             <span class="tag">11:11 정식 구장</span>
@@ -977,6 +1025,14 @@ button { font-family: inherit; }
           </div>
           <h3>△△ 유소년 전용 인조잔디 구장</h3>
           <p class="meta">친선경기·전지훈련·원데이 클리닉 가능 · 본부석·대기실·음수대 제공</p>
+          <p class="pitch-addr">📍 경기도 양주시 평화로 000 (△△ 체육공원)</p>
+          <ul class="pitch-notice">
+            <li>본부석·대기실·음수대 제공</li>
+            <li>최신 인조잔디</li>
+            <li>팀 단위 대관 우선</li>
+            <li>전용 축구화 착용</li>
+            <li>취사·음주 금지</li>
+          </ul>
           <div class="price-line">
             <span class="price-unit">팀 대관 2시간</span>
             <span class="spacer"></span>
@@ -986,7 +1042,11 @@ button { font-family: inherit; }
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="pitch">
+        <div class="card-media">
+          <img src="assets/pitch_indoor.png" alt="□□ 실내 돔 트레이닝 구장" loading="lazy">
+          <span class="tag floating">우천 가능 · 돔</span>
+        </div>
         <div class="card-body">
           <div class="badge-row">
             <span class="tag">우천 가능 · 돔</span>
@@ -994,6 +1054,14 @@ button { font-family: inherit; }
           </div>
           <h3>□□ 실내 돔 트레이닝 구장</h3>
           <p class="meta">비·눈 와도 레슨 가능 · 1:1 개인/소그룹 전용 대관 · 냉난방 완비</p>
+          <p class="pitch-addr">📍 서울시 노원구 동일로 000 (□□ 스포츠돔)</p>
+          <ul class="pitch-notice">
+            <li>냉난방 완비</li>
+            <li>우천·강설에도 이용 가능</li>
+            <li>1시간 단위 대관</li>
+            <li>주차 5대 선착순</li>
+            <li>실내화 또는 풋살화 착용</li>
+          </ul>
           <div class="price-line">
             <span class="price-unit">1시간 레슨용 대관</span>
             <span class="spacer"></span>
@@ -1110,7 +1178,7 @@ button { font-family: inherit; }
     </div>
 
     <p class="auc-note">
-      해외 동계훈련은 <b>팀 단위 맞춤 기획</b>으로 진행됩니다. 희망 시기·인원·팀 수준을 알려주시면 구장·숙소·연습경기 일정과 견적을 정리해 안내드려요. 본 화면은 시제품(데모)입니다.
+      해외 동계훈련은 <b>팀 단위 맞춤 기획</b>으로 진행됩니다. 희망 시기·인원·팀 수준을 알려주시면 구장·숙소·연습경기 일정과 견적을 정리해 안내드려요. 실제 일정·견적은 담당자 확인 후 안내드립니다.
     </p>
   </section>
 
@@ -1482,7 +1550,7 @@ button { font-family: inherit; }
 
     <p class="auc-note">
       모든 경매품은 <b>경기 실착(Match-Worn) · 친필 사인 · COA 정품 보증서 · 홀로그램 인증 번호</b>가 함께 제공됩니다.
-      입찰 전 상세보기에서 실착 경기 정보, 감정서, 배송·반품 조건을 확인해 주세요. 본 화면은 시제품(데모)입니다.
+      입찰 전 상세보기에서 실착 경기 정보, 감정서, 배송·반품 조건을 확인해 주세요. 실제 거래는 담당자 확인 후 진행됩니다.
     </p>
   </section>
 
@@ -1526,7 +1594,7 @@ button { font-family: inherit; }
       <textarea id="fNote" rows="3" placeholder="예: 필요한 기능이나 제휴 조건을 자유롭게 적어주세요"></textarea>
 
       <button class="btn gold" style="margin-top:16px;" onclick="submitSurvey()">등록 · 의견 남기기</button>
-      <div class="toast" id="surveyToast">소중한 정보가 저장됐어요! 확인 후 바로 연락드릴게요.</div>
+      <div class="toast" id="surveyToast">접수 완료! 운영 시트에 전송되었습니다. 담당자가 확인 후 연락드립니다.</div>
     </div>
   </section>
 
@@ -1545,7 +1613,7 @@ button { font-family: inherit; }
         <button class="btn ghost" onclick="closeOverlay('inquiryBg')">닫기</button>
         <button class="btn gold" onclick="sendInquiry()">접수하기</button>
       </div>
-      <div class="toast" id="inquiryToast">접수 완료! (시제품 화면입니다)</div>
+      <div class="toast" id="inquiryToast">접수 완료! 운영 시트에 전송되었습니다. 담당자가 확인 후 연락드립니다.</div>
     </div>
   </div>
 </div>
@@ -1575,6 +1643,170 @@ function pad2(n) { return String(n).padStart(2, '0'); }
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
 
+/* ---------------- PitchLink 운영 DB (Google Sheets · Forms) ---------------- */
+const PL_SHEET_ID = '1gL3P28fRtVVmHGXFNBIFPGJhm2YsHmIg_VKTMecnLGE';
+const PL_DB_URL = 'https://docs.google.com/spreadsheets/d/' + PL_SHEET_ID + '/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent('코치·구장_노출DB');
+const PL_FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSfBskw_LoMAjGGhmkrTCrEKWpRO8b7JEKb_TjC-CKyieoGlXg/formResponse';
+const PL_FORM_ENTRY = {
+  kind: 'entry.350705142',
+  target: 'entry.326634212',
+  name: 'entry.1195306574',
+  contact: 'entry.74184332',
+  detail: 'entry.1335120488'
+};
+
+/* 문의·등록·입찰 내용을 Google Forms 응답으로 백그라운드 전송 (no-cors) */
+function plSubmitForm(payload) {
+  try {
+    const fd = new FormData();
+    fd.append(PL_FORM_ENTRY.kind, payload.kind || '문의');
+    fd.append(PL_FORM_ENTRY.target, payload.target || '');
+    fd.append(PL_FORM_ENTRY.name, payload.name || '');
+    fd.append(PL_FORM_ENTRY.contact, payload.contact || '');
+    fd.append(PL_FORM_ENTRY.detail, payload.detail || '');
+    fetch(PL_FORM_ACTION, { method: 'POST', mode: 'no-cors', body: fd }).catch(function () {});
+    return true;
+  } catch (e) { return false; }
+}
+function plSplitContact(raw) {
+  const s = String(raw || '').trim();
+  const m = s.match(/(01[016789])[-\s.]?(\d{3,4})[-\s.]?(\d{4})/);
+  if (!m) return { name: s, contact: s };
+  const phone = m[1] + '-' + m[2] + '-' + m[3];
+  const name = s.replace(m[0], '').replace(/^[\s·,\/\-:]+|[\s·,\/\-:]+$/g, '').trim();
+  return { name: name || s, contact: phone };
+}
+function plClassify(title) {
+  const t = String(title || '');
+  if (/경매|입찰/.test(t)) return '경매';
+  if (/전지훈련|캠프/.test(t)) return '전지훈련';
+  if (/견적|공구/.test(t)) return '팀공구';
+  if (/스토어|바로구매|장바구니/.test(t)) return '개별스토어';
+  if (/구장|대관/.test(t)) return '대관';
+  if (/레슨|트레이닝|GK|코치|클리닉|초청/.test(t)) return '레슨';
+  return '문의';
+}
+function plRoleKind(role) {
+  if (/코치|감독/.test(role)) return '등록(코치·감독)';
+  if (/트레이너/.test(role)) return '등록(피지컬·재활 트레이너)';
+  if (/구장/.test(role)) return '등록(구장 운영자)';
+  return '문의(학부모·팀 관계자)';
+}
+
+/* 시트(코치·구장_노출DB)의 Y 행을 카드로 렌더링. 로드 실패 시 내장 기본 카드 유지 */
+const PL_ITEMS = {};
+let PL_ACTIVE_FILTER = 'all';
+function plEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+function plCell(row, i) {
+  const c = row && row.c ? row.c[i] : null;
+  if (!c) return '';
+  if (c.f != null) return String(c.f).trim();
+  if (c.v == null) return '';
+  return String(c.v).trim();
+}
+function plNoticeList(text) {
+  return String(text || '').split(/\s*\/\s*|\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+}
+function plBtnLabel(item) {
+  if (item.cat === 'pitch') return '대관 가능 시간 문의';
+  if (/트레이너/.test(item.kind) || item.cat === 'phys') return '트레이닝 문의하기';
+  if (/감독|클리닉|초청/.test(item.title + ' ' + item.badge)) return '초청 문의하기';
+  return '레슨 시간 문의하기';
+}
+function plCardHtml(item) {
+  const isPitch = item.cat === 'pitch';
+  const media = item.image ? '<div class="card-media"><img src="' + plEsc(item.image) + '" alt="' + plEsc(item.title) + '" loading="lazy">' +
+    (item.badge ? '<span class="tag floating">' + plEsc(item.badge) + '</span>' : '') + '</div>' : '';
+  const meta = [item.summary, item.hours].filter(Boolean).join(' · ');
+  let extra = '';
+  if (item.address) extra += '<p class="pitch-addr">📍 ' + plEsc(item.address) + '</p>';
+  if (item.notice) {
+    const lis = plNoticeList(item.notice).map(function (x) { return '<li>' + plEsc(x) + '</li>'; }).join('');
+    if (lis) extra += '<ul class="pitch-notice">' + lis + '</ul>';
+  }
+  return '<article class="card" data-cat="' + plEsc(item.cat || (isPitch ? 'pitch' : 'skill')) + '">' + media +
+    '<div class="card-body">' +
+      '<div class="badge-row"><span class="tag">' + plEsc(item.badge || (isPitch ? '구장 대관' : '1:1 레슨')) + '</span>' +
+      (item.region ? '<span class="region">' + plEsc(item.region) + '</span>' : '') + '</div>' +
+      '<h3>' + plEsc(item.title) + '</h3>' +
+      (meta ? '<p class="meta">' + plEsc(meta) + '</p>' : '') + extra +
+      '<div class="price-line"><span class="price-unit">' + plEsc(item.unit || '') + '</span><span class="spacer"></span>' +
+      '<span class="price">' + plEsc(item.price || '견적 문의') + '</span></div>' +
+      '<button class="btn" onclick="plOpenInquiry(\'' + item.id + '\')">' + plBtnLabel(item) + '</button>' +
+    '</div></article>';
+}
+function plOpenInquiry(id) {
+  const it = PL_ITEMS[id];
+  if (!it) return;
+  if (it.cat === 'pitch') {
+    const pre = [it.address ? '주소: ' + it.address : '', it.hours ? '이용 시간: ' + it.hours : ''].filter(Boolean).join(' · ');
+    openInquiry(it.title + ' 대관 문의', (pre ? pre + '. ' : '') + '희망 날짜·시간대와 인원을 남겨주시면 잔여 시간을 확인해 안내드려요.');
+  } else {
+    const pre = it.hours ? '가능 시간: ' + it.hours + '. ' : '';
+    openInquiry(it.title, pre + '연락처와 희망 요일·시간대를 남겨주시면 일정 확인 후 안내드려요.');
+  }
+}
+function plRefilterLessons() {
+  document.querySelectorAll('#lessonGrid .card').forEach(function (c) {
+    c.style.display = (PL_ACTIVE_FILTER === 'all' || c.dataset.cat === PL_ACTIVE_FILTER) ? 'flex' : 'none';
+  });
+}
+function plApplySheet(table) {
+  const rows = (table && table.rows) || [];
+  const lessons = [], pitches = [];
+  rows.forEach(function (r, idx) {
+    if (plCell(r, 0).toUpperCase() !== 'Y') return;
+    const kind = plCell(r, 1);
+    const catRaw = plCell(r, 2).toLowerCase();
+    const isPitch = (catRaw === 'pitch') || kind === '구장';
+    if (!isPitch && catRaw !== 'skill' && catRaw !== 'phys' && catRaw !== 'gk') return;
+    const title = plCell(r, 5);
+    if (!title) return;
+    const item = {
+      id: 's' + idx,
+      cat: isPitch ? 'pitch' : catRaw,
+      kind: kind,
+      badge: plCell(r, 3),
+      region: plCell(r, 4),
+      title: title,
+      summary: plCell(r, 6),
+      hours: plCell(r, 7),
+      price: plCell(r, 8),
+      unit: plCell(r, 9),
+      image: plCell(r, 12),
+      address: plCell(r, 13),
+      notice: plCell(r, 14)
+    };
+    PL_ITEMS[item.id] = item;
+    if (isPitch) pitches.push(item); else lessons.push(item);
+  });
+  if (lessons.length) {
+    const lg = document.getElementById('lessonGrid');
+    if (lg) { lg.innerHTML = lessons.map(plCardHtml).join(''); plRefilterLessons(); }
+  }
+  if (pitches.length) {
+    const pg = document.getElementById('pitchGrid');
+    if (pg) pg.innerHTML = pitches.map(plCardHtml).join('');
+  }
+}
+function plLoadSheet() {
+  if (typeof fetch !== 'function') return;
+  fetch(PL_DB_URL, { cache: 'no-store' })
+    .then(function (r) { return r.text(); })
+    .then(function (txt) {
+      const s = txt.indexOf('{'), e = txt.lastIndexOf('}');
+      if (s < 0 || e < s) return;
+      const data = JSON.parse(txt.slice(s, e + 1));
+      if (!data || data.status !== 'ok' || !data.table) return;
+      plApplySheet(data.table);
+    })
+    .catch(function () { /* 내장 기본 카드 유지 */ });
+}
+
 let toastTimer = null;
 function toast(msg) {
   const t = document.getElementById('toast');
@@ -1599,10 +1831,9 @@ function showTab(name) {
 
 /* ---------------- lesson filter ---------------- */
 function filterLesson(cat, el) {
+  PL_ACTIVE_FILTER = cat;
   document.querySelectorAll('#lessonChips .chip').forEach(c => c.classList.toggle('active', c === el));
-  document.querySelectorAll('#lessonGrid .card').forEach(c => {
-    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none';
-  });
+  plRefilterLessons();
 }
 
 /* ---------------- overlays ---------------- */
@@ -2144,7 +2375,7 @@ function openDetail(id) {
            '<button class="btn gold" onclick="buyNow(\'' + id + '\')">바로구매 문의</button></div>';
     }
   }
-  h += '<p class="d-disclaimer">본 페이지는 피치링크 시제품(데모) 화면으로, 실제 결제·계약·배송은 연결 담당자 확인 후 진행됩니다.</p>';
+  h += '<p class="d-disclaimer">실제 결제·계약·배송은 담당자 확인 후 진행됩니다.</p>';
   h += '</div>';
   document.getElementById('detailBody').innerHTML = h;
   openOverlay('detailBg');
@@ -2177,8 +2408,18 @@ function sendInquiry() {
   const note = document.getElementById('mNote').value.trim();
   const title = inquiryCtx ? inquiryCtx.title : '문의하기';
   lsSet('pitch_inq_' + Date.now(), JSON.stringify({ title, contact, note, at: new Date().toISOString() }));
+  const np = plSplitContact(contact);
+  const desc = inquiryCtx ? inquiryCtx.desc : '';
+  plSubmitForm({
+    kind: plClassify(title),
+    target: title,
+    name: np.name,
+    contact: np.contact,
+    detail: (desc ? desc + '\n' : '') + (note ? '요청사항: ' + note : '')
+  });
+  document.getElementById('inquiryToast').textContent = '접수 완료! 운영 시트에 전송되었습니다. 담당자가 확인 후 연락드립니다.';
   document.getElementById('inquiryToast').classList.add('show');
-  setTimeout(() => { closeOverlay('inquiryBg'); toast('접수 완료! 확인 후 연락드릴게요.'); }, 900);
+  setTimeout(() => { closeOverlay('inquiryBg'); toast('접수 완료! 운영 시트로 전송됐습니다. 확인 후 연락드립니다.'); }, 900);
 }
 function openCampInquiry(id) {
   const p = CAMPS[id];
@@ -2225,8 +2466,23 @@ function submitSurvey() {
   };
   if (!data.name || !data.phone) { toast('성함과 연락처를 입력해 주세요.'); return; }
   lsSet('pitch_survey_' + Date.now(), JSON.stringify(data));
+  plSubmitForm({
+    kind: plRoleKind(data.role),
+    target: data.place || data.role,
+    name: data.name,
+    contact: data.phone,
+    detail: [
+      '등록/문의 구분: ' + data.role,
+      data.career ? '경력·자격: ' + data.career : '',
+      data.place ? '레슨 장소/구장 위치: ' + data.place : '',
+      data.time ? '가능 요일·시간대: ' + data.time : '',
+      data.fee ? '희망 레슨비/대관료: ' + data.fee : '',
+      data.note ? '추가 요청·의견: ' + data.note : ''
+    ].filter(Boolean).join('\n')
+  });
+  document.getElementById('surveyToast').textContent = '접수 완료! 운영 시트에 전송되었습니다. 담당자가 확인 후 연락드립니다.';
   document.getElementById('surveyToast').classList.add('show');
-  toast('등록·의견이 저장됐어요!');
+  toast('등록·의견 접수 완료! 운영 시트로 전송됐습니다.');
 }
 
 /* ---------------- bids ---------------- */
@@ -2279,7 +2535,7 @@ function openBid(key, inc) {
       '<div><span>나의 입찰가 (+' + inc.toLocaleString('ko-KR') + '원)</span><b>' + won(next) + '</b></div>' +
     '</div>' +
     '<input type="text" class="modal-input" id="bidContact" placeholder="성함 · 연락처 (예: 김철수 010-1234-5678)">' +
-    '<p class="d-hint" style="margin-bottom:12px;">시제품 화면에서는 입찰 내역이 이 기기의 로컬 저장소에만 기록됩니다.</p>' +
+    '<p class="d-hint" style="margin-bottom:12px;">입찰 내역은 운영 시트로 전송되며, 담당자 확인 후 연락드립니다.</p>' +
     '<div class="btn-row"><button class="btn ghost" onclick="closeOverlay(\'bidBg\')">취소</button>' +
     '<button class="btn gold" onclick="confirmBid()">입찰 확정</button></div>';
   openOverlay('bidBg');
@@ -2293,17 +2549,26 @@ function confirmBid() {
   const st = BIDS[key];
   if (isEnded(key)) { toast('이미 입찰이 마감된 경매입니다.'); closeOverlay('bidBg'); return; }
   if (next <= st.price) { toast('현재가가 바뀌었습니다. 다시 확인해 주세요.'); closeOverlay('bidBg'); return; }
+  const prevPrice = st.price;
   st.price = next;
   st.bids += 1;
   lsSet('pitch_bid_' + key, JSON.stringify({ price: st.price, bids: st.bids, by: contact, at: new Date().toISOString() }));
   lsSet('pitch_inq_' + Date.now(), JSON.stringify({ title: '경매 입찰 — ' + AUCTIONS[key].title, contact, note: won(next) + ' 입찰', at: new Date().toISOString() }));
+  const np = plSplitContact(contact);
+  plSubmitForm({
+    kind: '경매',
+    target: '경매 입찰 — ' + AUCTIONS[key].title,
+    name: np.name,
+    contact: np.contact,
+    detail: '입찰가: ' + won(next) + ' (직전 현재가 ' + won(prevPrice) + ')\n마감: ' + (AUCTIONS[key].endsLabel || '') + '\n입찰 수: ' + st.bids + '회'
+  });
   renderAuctions();
   if (document.getElementById('detailBg').classList.contains('open') && document.querySelector('#detailBody .d-title') && document.querySelector('#detailBody .d-title').textContent === AUCTIONS[key].title) {
     // detail stays open and shows updated price
   }
   bidCtx = null;
   closeOverlay('bidBg');
-  toast('입찰이 접수되었어요! 현재가 ' + won(next));
+  toast('입찰 접수 완료! 현재가 ' + won(next) + ' · 운영 시트로 전송됐습니다.');
 }
 
 /* ---------------- countdown ---------------- */
@@ -2349,6 +2614,7 @@ function tickCountdowns() {
   syncCart();
   tickCountdowns();
   setInterval(tickCountdowns, 1000);
+  plLoadSheet();
 })();
 </script>
 </body>

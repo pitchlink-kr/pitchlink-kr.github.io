@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>피치링크 — 축구 레슨 · 팀 마켓 (시제품)</title>
+<style>
+/*
+  Look of its own:
+  Three things this page could be: (1) a deep turf-green tactical matchday board with crisp white pitch lines,
+  (2) a locker-room steel clipboard, (3) a bright neon sports-drink flyer.
+  Chosen: Deep turf-green matchday board (#143628) header + crisp chalk-white stadium cards (#ffffff) on
+  cool pitch-mist ground (#f2f6f4), with lime-turf accent (#2d936c) and referee-amber highlights (#f4a261).
+*/
+:root {
+  --turf-dark: #143628;
+  --turf: #1f5c43;
+  --turf-bright: #2d936c;
+  --bg: #f1f5f3;
+  --card: #ffffff;
+  --ink: #16201c;
+  --muted: #5a6962;
+  --line: #d9e3de;
+  --amber: #e76f51;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  line-height: 1.55;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+.hero {
+  background: linear-gradient(155deg, var(--turf-dark) 0%, var(--turf) 100%);
+  color: #fff;
+  padding: 22px 18px 20px;
+  border-bottom: 4px solid var(--turf-bright);
+}
+.hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.demo-pill {
+  display: inline-block;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  margin: 0;
+  font-family: 'Jua', sans-serif;
+  font-size: clamp(26px, 5vw, 34px);
+  letter-spacing: -0.3px;
+}
+.hero p {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  color: #d6ebe1;
+}
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.tab-btn {
+  min-height: 46px;
+  padding: 8px 6px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--muted);
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: var(--turf-dark);
+  border-color: var(--turf-dark);
+  color: #fff;
+}
+.panel { display: none; }
+.panel.active { display: block; }
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chip.active {
+  background: var(--turf-bright);
+  border-color: var(--turf-bright);
+  color: #fff;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 640px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.badge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.tag {
+  display: inline-block;
+  background: #e3f2eb;
+  color: var(--turf-dark);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.region {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.card h3 {
+  margin: 6px 0 4px;
+  font-size: 18px;
+}
+.meta {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+.price {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--turf-dark);
+}
+.strike {
+  font-size: 13px;
+  color: #93a19b;
+  text-decoration: line-through;
+  margin-right: 6px;
+}
+.btn {
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  border-radius: 11px;
+  background: var(--turf-bright);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn:active { transform: scale(0.98); }
+.btn.alt {
+  background: var(--turf-dark);
+}
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.qty-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+.qty-ctrl button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.summary-bar {
+  margin-top: 16px;
+  background: var(--turf-dark);
+  color: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.form-card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+.form-card label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin: 12px 0 5px;
+}
+.form-card input, .form-card select, .form-card textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14.5px;
+  background: #fafcfb;
+}
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 22, 17, 0.55);
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  max-width: 420px;
+  width: 100%;
+}
+.modal h3 { margin: 0 0 8px; font-size: 19px; }
+.modal p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.toast {
+  display: none;
+  margin-top: 10px;
+  background: #e3f2eb;
+  color: var(--turf-dark);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.toast.show { display: block; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="demo-pill">유소년·엘리트 축구 현장 테스트 시제품</span>
+    <h1>⚽ 피치링크 (PitchLink)</h1>
+    <p>검증된 1:1 레슨·재활 트레이닝 연결 &amp; 축구부 단체 용품 공동구매</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('lesson', this)">⚽ 레슨 · 재활</button>
+    <button class="tab-btn" onclick="showTab('market', this)">🛒 팀 용품 공구</button>
+    <button class="tab-btn" onclick="showTab('join', this)">📋 코치 등록·의견</button>
+  </div>
+
+  <!-- 1. 레슨 & 재활 -->
+  <section class="panel active" id="tab-lesson">
+    <div class="chips">
+      <button class="chip active" onclick="filterLesson('all', this)">전체</button>
+      <button class="chip" onclick="filterLesson('skill', this)">기술·슈팅</button>
+      <button class="chip" onclick="filterLesson('phys', this)">피지컬·재활</button>
+      <button class="chip" onclick="filterLesson('gk', this)">골키퍼</button>
+    </div>
+
+    <div class="grid" id="lessonGrid">
+      <article class="card" data-cat="skill">
+        <div>
+          <div class="badge-row">
+            <span class="tag">1:1 기술·슈팅</span>
+            <span class="region">의정부 · 양주</span>
+          </div>
+          <h3>김OO 코치 (전 K리그2 / 8년차)</h3>
+          <p class="meta">초등~고등 공격수 볼터치 · 1:1 돌파 · 슈팅 집중 교정 (주 1~2회)</p>
+        </div>
+        <div>
+          <div class="price-row">
+            <span class="meta">회당 60분 기준</span>
+            <span class="price">70,000원</span>
+          </div>
+          <button class="btn" style="margin-top:10px;" onclick="openModal('김OO 코치 1:1 기술·슈팅 레슨')">레슨 시간 문의하기</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="phys">
+        <div>
+          <div class="badge-row">
+            <span class="tag">피지컬·재활 트레이닝</span>
+            <span class="region">노원 · 의정부</span>
+          </div>
+          <h3>박OO 트레이너 (선수 재활 10년)</h3>
+          <p class="meta">발목·무릎 부상 복귀 단계별 트레이닝, 성장기 밸런스·스피드 보강</p>
+        </div>
+        <div>
+          <div class="price-row">
+            <span class="meta">1:1 맞춤 60분</span>
+            <span class="price">85,000원</span>
+          </div>
+          <button class="btn" style="margin-top:10px;" onclick="openModal('박OO 트레이너 피지컬·재활 트레이닝')">트레이닝 문의하기</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="gk">
+        <div>
+          <div class="badge-row">
+            <span class="tag">골키퍼 전문</span>
+            <span class="region">경기 북부 · 서울</span>
+          </div>
+          <h3>이OO GK 코치 (KFA 1급)</h3>
+          <p class="meta">착지 자세 · 1:1 방어 · 빌드업 킥 교정 (소수정예 2~4명 그룹 가능)</p>
+        </div>
+        <div>
+          <div class="price-row">
+            <span class="meta">소그룹 1인당</span>
+            <span class="price">55,000원</span>
+          </div>
+          <button class="btn" style="margin-top:10px;" onclick="openModal('이OO GK 코치 골키퍼 레슨')">레슨 시간 문의하기</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="skill">
+        <div>
+          <div class="badge-row">
+            <span class="tag">팀 초청 특강</span>
+            <span class="region">수도권 출장</span>
+          </div>
+          <h3>최OO 감독 (엘리트 중·고 우승 경력)</h3>
+          <p class="meta">주말 클럽·학교 축구부 수비 조직력 &amp; 세트피스 원데이 클리닉</p>
+        </div>
+        <div>
+          <div class="price-row">
+            <span class="meta">팀 1회 2시간</span>
+            <span class="price">250,000원</span>
+          </div>
+          <button class="btn" style="margin-top:10px;" onclick="openModal('최OO 감독 팀 초청 원데이 클리닉')">초청 문의하기</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. 팀 단체 용품 공동구매 -->
+  <section class="panel" id="tab-market">
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="badge-row">
+            <span class="tag">팀 공구 30% 할인</span>
+            <span class="region">최소 10벌~</span>
+          </div>
+          <h3>동계 기모 트레이닝 상하 세트</h3>
+          <p class="meta">팀 로고 마킹 포함 · 사이즈 140~2XL 혼합 가능</p>
+        </div>
+        <div class="qty-row">
+          <div><span class="strike">68,000원</span><span class="price">47,000원</span></div>
+          <div class="qty-ctrl">
+            <button onclick="chgQty('kit', -1)">-</button>
+            <strong id="q-kit">0</strong>
+            <button onclick="chgQty('kit', 1)">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="badge-row">
+            <span class="tag">축구부 특가</span>
+            <span class="region">1박스(10구)</span>
+          </div>
+          <h3>KFA 인증 매치 공인구 10개 + 볼백</h3>
+          <p class="meta">인조잔디 내구성 강화 모델 · 볼백 무료 증정</p>
+        </div>
+        <div class="qty-row">
+          <div><span class="strike">450,000원</span><span class="price">310,000원</span></div>
+          <div class="qty-ctrl">
+            <button onclick="chgQty('ball', -1)">-</button>
+            <strong id="q-ball">0</strong>
+            <button onclick="chgQty('ball', 1)">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="badge-row">
+            <span class="tag">학부모 인기</span>
+            <span class="region">1묶음(20족)</span>
+          </div>
+          <h3>선수용 논슬립 롱 스타킹 20족</h3>
+          <p class="meta">발바닥 실리콘 그립 · 흰색/검정/네이비 선택</p>
+        </div>
+        <div class="qty-row">
+          <div><span class="strike">200,000원</span><span class="price">138,000원</span></div>
+          <div class="qty-ctrl">
+            <button onclick="chgQty('sock', -1)">-</button>
+            <strong id="q-sock">0</strong>
+            <button onclick="chgQty('sock', 1)">+</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="badge-row">
+            <span class="tag">의무·테이핑</span>
+            <span class="region">1박스(24롤)</span>
+          </div>
+          <h3>발목 보호 코반 &amp; 키네시오 테이프</h3>
+          <p class="meta">훈련·경기 필수 소모품 · 팀 단위 정기배송 가능</p>
+        </div>
+        <div class="qty-row">
+          <div><span class="strike">96,000원</span><span class="price">69,000원</span></div>
+          <div class="qty-ctrl">
+            <button onclick="chgQty('tape', -1)">-</button>
+            <strong id="q-tape">0</strong>
+            <button onclick="chgQty('tape', 1)">+</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="summary-bar">
+      <div>
+        <div style="font-size:13px; color:#b7d8c8;">예상 공동구매 합계</div>
+        <div style="font-size:22px; font-weight:900;" id="cartTotal">0원</div>
+      </div>
+      <button class="btn" style="width:auto; padding:0 20px;" onclick="openCartModal()">단체 견적 요청하기</button>
+    </div>
+  </section>
+
+  <!-- 3. 코치 등록 & 수요조사 -->
+  <section class="panel" id="tab-join">
+    <div class="form-card">
+      <h3 style="margin:0 0 6px;">코치·트레이너 등록 / 수요조사</h3>
+      <p class="meta">현장 감독·코치·학부모님께서 실제로 필요한 기능이나 레슨 등록 문의를 남겨주세요.</p>
+
+      <label>구분</label>
+      <select id="fRole">
+        <option>학부모 (레슨·용품 이용)</option>
+        <option>감독 · 코치 (레슨 등록·단체 구매)</option>
+        <option>피지컬 · 재활 트레이너</option>
+      </select>
+
+      <label>성함 / 소속 팀 (선택)</label>
+      <input type="text" id="fName" placeholder="예: 홍길동 / OO중 축구부">
+
+      <label>연락처</label>
+      <input type="tel" id="fPhone" placeholder="010-0000-0000">
+
+      <label>가장 필요하신 기능이나 의견</label>
+      <textarea id="fNote" rows="3" placeholder="예: 주말 1:1 슈팅 레슨 코치님을 찾고 싶어요 / 팀 트레이닝복 공구 원해요"></textarea>
+
+      <button class="btn alt" style="margin-top:14px;" onclick="submitSurvey()">시제품 의견 남기기</button>
+      <div class="toast" id="surveyToast">소중한 의견이 저장됐어요! 실제 서비스 준비 시 가장 먼저 연락드릴게요.</div>
+    </div>
+  </section>
+</div>
+
+<!-- 문의 모달 -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3 id="modalTitle">문의하기</h3>
+    <p id="modalDesc">연락처와 희망 요일을 남기시면 연결 담당자가 확인 후 안내드려요.</p>
+    <input type="text" id="mContact" placeholder="성함 · 연락처 (예: 김철수 010-1234-5678)" style="width:100%;padding:11px;border:1.5px solid #d9e3de;border-radius:10px;margin-bottom:10px;font-family:inherit;">
+    <div style="display:flex; gap:8px;">
+      <button class="btn" style="background:#e9efec;color:#16201c;" onclick="closeModal()">닫기</button>
+      <button class="btn" onclick="sendInquiry()">접수하기</button>
+    </div>
+    <div class="toast" id="modalToast">접수 완료! (시제품 화면입니다)</div>
+  </div>
+</div>
+
+<script>
+const prices = { kit: 47000, ball: 310000, sock: 138000, tape: 69000 };
+const qty = { kit: 0, ball: 0, sock: 0, tape: 0 };
+
+function showTab(name, el) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+function filterLesson(cat, el) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('#lessonGrid .card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'flex' : 'none';
+  });
+}
+
+function chgQty(key, diff) {
+  qty[key] = Math.max(0, qty[key] + diff);
+  document.getElementById('q-' + key).textContent = qty[key];
+  let sum = 0;
+  for (const k in prices) sum += qty[k] * prices[k];
+  document.getElementById('cartTotal').textContent = sum.toLocaleString('ko-KR') + '원';
+}
+
+function openModal(title) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalToast').classList.remove('show');
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function openCartModal() {
+  const total = document.getElementById('cartTotal').textContent;
+  openModal('단체 용품 견적 요청 (' + total + ')');
+}
+
+function closeModal() {
+  document.getElementById('modalBg').classList.remove('open');
+}
+
+function sendInquiry() {
+  const v = document.getElementById('mContact').value.trim();
+  if (!v) return;
+  localStorage.setItem('pitch_inq_' + Date.now(), document.getElementById('modalTitle').textContent + ' | ' + v);
+  document.getElementById('modalToast').classList.add('show');
+  setTimeout(closeModal, 1100);
+}
+
+function submitSurvey() {
+  const role = document.getElementById('fRole').value;
+  const name = document.getElementById('fName').value.trim();
+  const phone = document.getElementById('fPhone').value.trim();
+  const note = document.getElementById('fNote').value.trim();
+  localStorage.setItem('pitch_survey_' + Date.now(), JSON.stringify({ role, name, phone, note }));
+  document.getElementById('surveyToast').classList.add('show');
+}
+</script>
+</body>
+</html>

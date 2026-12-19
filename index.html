@@ -74,18 +74,18 @@ body {
 }
 .tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
   margin-bottom: 16px;
 }
 .tab-btn {
   min-height: 46px;
-  padding: 8px 6px;
+  padding: 6px 4px;
   background: var(--card);
   border: 1.5px solid var(--line);
   border-radius: 12px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   color: var(--muted);
   cursor: pointer;
@@ -305,9 +305,10 @@ body {
 
 <div class="wrap">
   <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('lesson', this)">⚽ 레슨 · 재활</button>
-    <button class="tab-btn" onclick="showTab('market', this)">🛒 팀 용품 공구</button>
-    <button class="tab-btn" onclick="showTab('join', this)">📋 코치 등록·의견</button>
+    <button class="tab-btn active" onclick="showTab('lesson', this)">⚽ 레슨·재활</button>
+    <button class="tab-btn" onclick="showTab('pitch', this)">🏟️ 구장 대관</button>
+    <button class="tab-btn" onclick="showTab('market', this)">🛒 용품 공구</button>
+    <button class="tab-btn" onclick="showTab('join', this)">📋 등록·의견</button>
   </div>
 
   <!-- 1. 레슨 & 재활 -->
@@ -394,7 +395,66 @@ body {
     </div>
   </section>
 
-  <!-- 2. 팀 단체 용품 공동구매 -->
+  <!-- 2. 구장 대관 -->
+  <section class="panel" id="tab-pitch">
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="badge-row">
+            <span class="tag">실내·야외 풋살장</span>
+            <span class="region">의정부 · 양주</span>
+          </div>
+          <h3>OO 스포츠파크 풋살 구장 (2면)</h3>
+          <p class="meta">6:6 / 7:7 규격 인조잔디 · 야간 LED 조명 · 무료 주차 30대 · 샤워실 완비</p>
+        </div>
+        <div>
+          <div class="price-row">
+            <span class="meta">주간/야간 2시간</span>
+            <span class="price">90,000원~</span>
+          </div>
+          <button class="btn" style="margin-top:10px;" onclick="openModal('OO 스포츠파크 풋살 구장 대관 문의')">대관 가능 시간 문의</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="badge-row">
+            <span class="tag">11:11 정식 구장</span>
+            <span class="region">경기 북부</span>
+          </div>
+          <h3>△△ 유소년 전용 인조잔디 구장</h3>
+          <p class="meta">친선경기·전지훈련·원데이 클리닉 가능 · 본부석·대기실·음수대 제공</p>
+        </div>
+        <div>
+          <div class="price-row">
+            <span class="meta">팀 대관 2시간</span>
+            <span class="price">220,000원</span>
+          </div>
+          <button class="btn" style="margin-top:10px;" onclick="openModal('△△ 유소년 전용 구장 대관 문의')">대관 가능 시간 문의</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="badge-row">
+            <span class="tag">우천 가능 · 돔</span>
+            <span class="region">노원 · 서울 북부</span>
+          </div>
+          <h3>□□ 실내 돔 트레이닝 구장</h3>
+          <p class="meta">비·눈 와도 레슨 가능 · 1:1 개인/소그룹 전용 대관 · 냉난방 완비</p>
+        </div>
+        <div>
+          <div class="price-row">
+            <span class="meta">1시간 레슨용 대관</span>
+            <span class="price">55,000원</span>
+          </div>
+          <button class="btn" style="margin-top:10px;" onclick="openModal('□□ 실내 돔 구장 대관 문의')">대관 가능 시간 문의</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. 팀 단체 용품 공동구매 -->
   <section class="panel" id="tab-market">
     <div class="grid">
       <article class="card">
@@ -483,30 +543,43 @@ body {
     </div>
   </section>
 
-  <!-- 3. 코치 등록 & 수요조사 -->
+  <!-- 4. 코치·구장 등록 & 수요조사 -->
   <section class="panel" id="tab-join">
     <div class="form-card">
-      <h3 style="margin:0 0 6px;">코치·트레이너 등록 / 수요조사</h3>
-      <p class="meta">현장 감독·코치·학부모님께서 실제로 필요한 기능이나 레슨 등록 문의를 남겨주세요.</p>
+      <h3 style="margin:0 0 6px;">코치 · 구장 등록 / 수요조사</h3>
+      <p class="meta">레슨을 열어두실 코치님, 구장 대관을 연결하실 운영자분, 또는 학부모님 의견을 남겨주세요.</p>
 
-      <label>구분</label>
+      <label>등록 / 문의 구분</label>
       <select id="fRole">
-        <option>학부모 (레슨·용품 이용)</option>
-        <option>감독 · 코치 (레슨 등록·단체 구매)</option>
-        <option>피지컬 · 재활 트레이너</option>
+        <option>코치 · 감독 (1:1·그룹 레슨 등록)</option>
+        <option>피지컬 · 재활 트레이너 등록</option>
+        <option>구장 운영자 (풋살장·운동장 대관 제휴)</option>
+        <option>학부모 · 팀 관계자 (의견 남기기)</option>
       </select>
 
-      <label>성함 / 소속 팀 (선택)</label>
-      <input type="text" id="fName" placeholder="예: 홍길동 / OO중 축구부">
+      <label>성함 / 소속 팀 또는 구장명</label>
+      <input type="text" id="fName" placeholder="예: 김OO 코치 / OO중 축구부 · OO풋살파크">
+
+      <label>주요 경력 및 자격 (선수 경력·지도자 자격 등)</label>
+      <input type="text" id="fCareer" placeholder="예: 전 K리그2 5년, KFA 2급 지도자 / 선수 재활 8년">
+
+      <label>레슨 장소 또는 구장 위치</label>
+      <input type="text" id="fPlace" placeholder="예: 의정부 OO풋살장, 양주·노원 출장 가능">
+
+      <label>가능 요일 및 시간대</label>
+      <input type="text" id="fTime" placeholder="예: 평일 오후 5~9시, 토·일 오전">
+
+      <label>희망 레슨비 또는 대관료 (선택)</label>
+      <input type="text" id="fFee" placeholder="예: 1:1 60분 7만 원 / 2시간 10만 원">
 
       <label>연락처</label>
       <input type="tel" id="fPhone" placeholder="010-0000-0000">
 
-      <label>가장 필요하신 기능이나 의견</label>
-      <textarea id="fNote" rows="3" placeholder="예: 주말 1:1 슈팅 레슨 코치님을 찾고 싶어요 / 팀 트레이닝복 공구 원해요"></textarea>
+      <label>추가 요청사항이나 의견</label>
+      <textarea id="fNote" rows="3" placeholder="예: 필요한 기능이나 제휴 조건을 자유롭게 적어주세요"></textarea>
 
-      <button class="btn alt" style="margin-top:14px;" onclick="submitSurvey()">시제품 의견 남기기</button>
-      <div class="toast" id="surveyToast">소중한 의견이 저장됐어요! 실제 서비스 준비 시 가장 먼저 연락드릴게요.</div>
+      <button class="btn alt" style="margin-top:14px;" onclick="submitSurvey()">등록 · 의견 남기기</button>
+      <div class="toast" id="surveyToast">소중한 정보가 저장됐어요! 확인 후 바로 연락드릴게요.</div>
     </div>
   </section>
 </div>
@@ -578,9 +651,13 @@ function sendInquiry() {
 function submitSurvey() {
   const role = document.getElementById('fRole').value;
   const name = document.getElementById('fName').value.trim();
+  const career = document.getElementById('fCareer').value.trim();
+  const place = document.getElementById('fPlace').value.trim();
+  const time = document.getElementById('fTime').value.trim();
+  const fee = document.getElementById('fFee').value.trim();
   const phone = document.getElementById('fPhone').value.trim();
   const note = document.getElementById('fNote').value.trim();
-  localStorage.setItem('pitch_survey_' + Date.now(), JSON.stringify({ role, name, phone, note }));
+  localStorage.setItem('pitch_survey_' + Date.now(), JSON.stringify({ role, name, career, place, time, fee, phone, note }));
   document.getElementById('surveyToast').classList.add('show');
 }
 </script>

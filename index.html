@@ -349,6 +349,7 @@ button { font-family: inherit; }
 .btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .btn-row.three { grid-template-columns: 0.95fr 1fr 1fr; }
 .btn-row .btn { padding: 0 8px; font-size: 13px; }
+#tab-camp .btn-row { grid-template-columns: 0.8fr 1.2fr; }
 
 .qty-ctrl {
   display: inline-flex;
@@ -841,7 +842,7 @@ button { font-family: inherit; }
       <span class="brand-kr">피치링크</span>
     </div>
     <h1>축구의 모든 순간을<br><em>한 필드에서.</em></h1>
-    <p class="hero-sub">검증된 1:1 레슨·재활 트레이닝, 구장 대관, 팀 공동구매, 그리고 경기 실착 사인 컬렉션까지 한곳에서.</p>
+    <p class="hero-sub">검증된 1:1 레슨·재활 트레이닝, 구장 대관, 해외 동계훈련 캠프, 팀 공동구매, 그리고 경기 실착 사인 컬렉션까지 한곳에서.</p>
     <span class="demo-pill">FIELD TEST · 유소년·엘리트 현장 테스트 시제품</span>
   </div>
 </header>
@@ -850,6 +851,7 @@ button { font-family: inherit; }
   <div class="tabbar" id="tabbar" role="tablist">
     <button class="tab-btn active" data-tab="lesson" role="tab" onclick="showTab('lesson')">⚽ 레슨·재활</button>
     <button class="tab-btn" data-tab="pitch" role="tab" onclick="showTab('pitch')">🏟️ 구장 대관</button>
+    <button class="tab-btn" data-tab="camp" role="tab" onclick="showTab('camp')">✈️ 해외 동계훈련</button>
     <button class="tab-btn" data-tab="team" role="tab" onclick="showTab('team')">📦 팀 공구</button>
     <button class="tab-btn" data-tab="store" role="tab" onclick="showTab('store')">🛍️ 개별 스토어</button>
     <button class="tab-btn" data-tab="auction" role="tab" onclick="showTab('auction')">🔨 스페셜 경매</button>
@@ -1003,7 +1005,116 @@ button { font-family: inherit; }
     </div>
   </section>
 
-  <!-- 3. 팀 공구 -->
+  <!-- 3. 해외 동계훈련 -->
+  <section class="panel" id="tab-camp">
+    <div class="sec-head">
+      <h2>해외 동계훈련 캠프</h2>
+      <p>일본·태국·미국·독일 — 구장·숙소·식단·현지 연습경기 매칭까지 팀 전지훈련을 한 번에 준비합니다.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-media">
+          <img src="assets/camp_jp.png" alt="일본 규슈·가고시마 동계훈련 캠프 구장" loading="lazy">
+          <span class="tag floating">7박 8일</span>
+        </div>
+        <div class="card-body">
+          <div class="badge-row">
+            <span class="tag">🇯🇵 일본 · 규슈/가고시마</span>
+            <span class="region">동계훈련 캠프</span>
+          </div>
+          <h3>🇯🇵 일본 규슈·가고시마 동계훈련</h3>
+          <p class="meta">천연·인조잔디 구장 · 현지 학교·클럽 연습경기 매칭 · 온천·선수단 식사 숙소 포함</p>
+          <div class="price-line">
+            <span class="price-unit">7박 8일 · 팀 인원별 산출</span>
+            <span class="spacer"></span>
+            <span class="price">견적 문의</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn ghost" onclick="openDetail('campJp')">상세보기</button>
+            <button class="btn gold" onclick="openCampInquiry('campJp')">팀 전지훈련 문의하기</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <img src="assets/camp_th.png" alt="태국 치앙마이 동계훈련 캠프 구장" loading="lazy">
+          <span class="tag floating">10박 11일</span>
+        </div>
+        <div class="card-body">
+          <div class="badge-row">
+            <span class="tag">🇹🇭 태국 · 치앙마이</span>
+            <span class="region">동계훈련 캠프</span>
+          </div>
+          <h3>🇹🇭 태국 치앙마이 동계훈련</h3>
+          <p class="meta">한겨울 영상 25도 쾌적한 기후 · 리조트형 축구 전용 캠프 · 국내·현지팀 친선전 매칭</p>
+          <div class="price-line">
+            <span class="price-unit">10박 11일 · 팀 인원별 산출</span>
+            <span class="spacer"></span>
+            <span class="price">견적 문의</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn ghost" onclick="openDetail('campTh')">상세보기</button>
+            <button class="btn gold" onclick="openCampInquiry('campTh')">팀 전지훈련 문의하기</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <img src="assets/camp_la.png" alt="미국 LA 어바인 동계훈련 캠프 구장" loading="lazy">
+          <span class="tag floating">14박 15일</span>
+        </div>
+        <div class="card-body">
+          <div class="badge-row">
+            <span class="tag">🇺🇸 미국 · LA 어바인</span>
+            <span class="region">동계훈련 캠프</span>
+          </div>
+          <h3>🇺🇸 미국 LA 어바인 동계훈련</h3>
+          <p class="meta">MLS 유스·현지 아카데미 친선경기 · 피지컬·영어 스포츠 캠프 연계</p>
+          <div class="price-line">
+            <span class="price-unit">14박 15일 · 팀 인원별 산출</span>
+            <span class="spacer"></span>
+            <span class="price">견적 문의</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn ghost" onclick="openDetail('campLa')">상세보기</button>
+            <button class="btn gold" onclick="openCampInquiry('campLa')">팀 전지훈련 문의하기</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <img src="assets/camp_de.png" alt="독일 프랑크푸르트 동계훈련 캠프 구장" loading="lazy">
+          <span class="tag floating">10박 11일</span>
+        </div>
+        <div class="card-body">
+          <div class="badge-row">
+            <span class="tag">🇩🇪 독일 · 프랑크푸르트</span>
+            <span class="region">동계훈련 캠프</span>
+          </div>
+          <h3>🇩🇪 독일 프랑크푸르트 동계훈련</h3>
+          <p class="meta">유럽식 전술 트레이닝 · 지역 클럽 연습경기 및 분데스리가 경기 관람 연계</p>
+          <div class="price-line">
+            <span class="price-unit">10박 11일 · 팀 인원별 산출</span>
+            <span class="spacer"></span>
+            <span class="price">견적 문의</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn ghost" onclick="openDetail('campDe')">상세보기</button>
+            <button class="btn gold" onclick="openCampInquiry('campDe')">팀 전지훈련 문의하기</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="auc-note">
+      해외 동계훈련은 <b>팀 단위 맞춤 기획</b>으로 진행됩니다. 희망 시기·인원·팀 수준을 알려주시면 구장·숙소·연습경기 일정과 견적을 정리해 안내드려요. 본 화면은 시제품(데모)입니다.
+    </p>
+  </section>
+
+  <!-- 4. 팀 공구 -->
   <section class="panel" id="tab-team">
     <div class="sec-head">
       <h2>팀 공동구매</h2>
@@ -1137,7 +1248,7 @@ button { font-family: inherit; }
     </div>
   </section>
 
-  <!-- 4. 개별 스토어 -->
+  <!-- 5. 개별 스토어 -->
   <section class="panel" id="tab-store">
     <div class="sec-head">
       <h2>개별 스토어</h2>
@@ -1263,7 +1374,7 @@ button { font-family: inherit; }
     </div>
   </section>
 
-  <!-- 5. 스페셜 경매 -->
+  <!-- 6. 스페셜 경매 -->
   <section class="panel" id="tab-auction">
     <div class="sec-head">
       <h2>스페셜 경매 · 경기 실착 컬렉션</h2>
@@ -1375,7 +1486,7 @@ button { font-family: inherit; }
     </p>
   </section>
 
-  <!-- 6. 등록·문의 -->
+  <!-- 7. 등록·문의 -->
   <section class="panel" id="tab-join">
     <div class="sec-head">
       <h2>등록 · 문의</h2>
@@ -1474,7 +1585,7 @@ function toast(msg) {
 }
 
 /* ---------------- tabs ---------------- */
-const TAB_NAMES = ['lesson', 'pitch', 'team', 'store', 'auction', 'join'];
+const TAB_NAMES = ['lesson', 'pitch', 'camp', 'team', 'store', 'auction', 'join'];
 function showTab(name) {
   if (!TAB_NAMES.includes(name)) return;
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
@@ -1599,6 +1710,116 @@ const AUCTIONS = {
       '2024 시즌 경기 실착 이력과 사인 진위를 COA로 보증',
       '발송 전 고해상도 검수 사진·영상과 인증서 사본 제공',
       '낙찰 후 에스크로(안전거래) 방식으로 대금 정산'
+    ]
+  }
+};
+
+const CAMPS = {
+  campJp: {
+    kind: 'camp',
+    img: 'assets/camp_jp.png',
+    title: '🇯🇵 일본 규슈·가고시마 동계훈련',
+    tag: '🇯🇵 일본 · 규슈/가고시마',
+    note: '7박 8일 · 동계훈련 캠프',
+    nights: '7박 8일',
+    badges: ['천연·인조잔디', '현지 학교·클럽 매칭', '온천 숙소', '선수단 식단'],
+    lead: '겨울에도 온화한 규슈 남단 가고시마에서 진행하는 7박 8일 동계훈련. 천연잔디와 인조잔디 구장을 모두 사용할 수 있고, 현지 학교·클럽팀 연습경기를 팀 수준에 맞춰 매칭해 드립니다. 온천과 선수단 식사를 갖춘 숙소에서 훈련에만 집중할 수 있습니다.',
+    highlights: [
+      '천연잔디 · 인조잔디 구장 동시 사용',
+      '현지 학교 · 클럽팀 연습경기 매칭 (3~5경기)',
+      '온천 보유 숙소 · 선수단 식사 3식 포함',
+      '공항 픽업부터 훈련장 이동까지 현지 셔틀 지원'
+    ],
+    specs: [
+      ['지역', '일본 규슈 · 가고시마'],
+      ['일정', '7박 8일 · 12월~2월 중 희망 일정 협의'],
+      ['구장', '천연잔디 + 인조잔디 구장 · 전용 라커·샤워실'],
+      ['숙소', '온천 보유 호텔·료칸형 숙소 (선수단 객실 배정)'],
+      ['식단', '선수단 식사 3식 포함 · 한국식 메뉴 병행'],
+      ['연습경기', '3~5경기 · 현지 학교·클럽팀 매칭 (팀 수준에 맞춰 조율)'],
+      ['포함', '구장 사용료 · 숙소 · 3식 · 연습경기 매칭 · 공항 픽업 및 전 일정 셔틀 · 인솔 매니저'],
+      ['불포함', '항공권 · 여행자 보험 · 개인 용품 · 자유 일정 비용']
+    ]
+  },
+  campTh: {
+    kind: 'camp',
+    img: 'assets/camp_th.png',
+    title: '🇹🇭 태국 치앙마이 동계훈련',
+    tag: '🇹🇭 태국 · 치앙마이',
+    note: '10박 11일 · 동계훈련 캠프',
+    nights: '10박 11일',
+    badges: ['영상 25도', '리조트형 전용 캠프', '국내·현지팀 친선전', '선수단 식단'],
+    lead: '한겨울에도 낮 영상 25도의 쾌적한 기후에서 훈련하는 10박 11일 태국 치앙마이 캠프. 리조트형 축구 전용 캠프에서 구장·숙소·식단을 한곳에서 해결하고, 국내 전지훈련팀과 현지팀을 상대로 친선전을 매칭해 드립니다.',
+    highlights: [
+      '한겨울 영상 25도 쾌적한 훈련 기후',
+      '리조트형 축구 전용 캠프에서 구장·숙소·식단 해결',
+      '국내 전지훈련팀·현지팀 친선전 매칭 (4~6경기)',
+      '치앙마이 공항 픽업 · 전 일정 셔틀'
+    ],
+    specs: [
+      ['지역', '태국 북부 · 치앙마이'],
+      ['일정', '10박 11일 · 12월~2월 중 희망 일정 협의'],
+      ['구장', '천연잔디 축구 전용 구장 · 캠프 내 라커·샤워실'],
+      ['숙소', '리조트형 축구 전용 캠프 (2~4인실)'],
+      ['식단', '선수단 식사 3식 포함 · 한식 메뉴 운영'],
+      ['연습경기', '4~6경기 · 국내 전지훈련팀·현지팀 친선전 매칭'],
+      ['포함', '구장 사용료 · 숙소 · 3식 · 친선전 매칭 · 공항 픽업 및 전 일정 셔틀 · 인솔 매니저'],
+      ['불포함', '항공권 · 여행자 보험 · 개인 용품 · 자유 일정 비용']
+    ]
+  },
+  campLa: {
+    kind: 'camp',
+    img: 'assets/camp_la.png',
+    title: '🇺🇸 미국 LA 어바인 동계훈련',
+    tag: '🇺🇸 미국 · LA 어바인',
+    note: '14박 15일 · 동계훈련 캠프',
+    nights: '14박 15일',
+    badges: ['MLS 유스 친선경기', '아카데미 매칭', '피지컬·영어 캠프', '전용 버스'],
+    lead: '캘리포니아 어바인의 아카데미 훈련장에서 진행하는 14박 15일 장기 동계훈련. MLS 유스·현지 아카데미 팀과의 친선경기, 피지컬 트레이닝과 영어 스포츠 캠프를 연계해 훈련과 성장을 함께 가져갑니다.',
+    highlights: [
+      'MLS 유스 · 현지 아카데미 친선경기 (5~7경기)',
+      '피지컬 트레이닝 + 영어 스포츠 캠프 연계',
+      '천연·인조잔디 아카데미 구장 사용',
+      'LAX 공항 픽업 · 전 일정 전용 버스'
+    ],
+    specs: [
+      ['지역', '미국 캘리포니아 · LA 어바인'],
+      ['일정', '14박 15일 · 12월~2월 중 희망 일정 협의'],
+      ['구장', '천연·인조잔디 아카데미 구장 · 전용 라커·회복실'],
+      ['숙소', '어바인 인근 호텔·기숙형 숙소 (2~4인실)'],
+      ['식단', '선수단 식사 3식 포함 · 한식 메뉴 병행'],
+      ['연습경기', '5~7경기 · MLS 유스·현지 아카데미 친선경기 매칭'],
+      ['연계 프로그램', '피지컬 트레이닝 + 영어 스포츠 캠프 (선택 일정)'],
+      ['포함', '구장 사용료 · 숙소 · 3식 · 친선경기 매칭 · 연계 프로그램 · 공항 픽업 및 전용 버스 · 인솔 매니저'],
+      ['불포함', '항공권 · ESTA(미국 전자여행허가) · 여행자 보험 · 개인 용품 · 자유 일정 비용']
+    ]
+  },
+  campDe: {
+    kind: 'camp',
+    img: 'assets/camp_de.png',
+    title: '🇩🇪 독일 프랑크푸르트 동계훈련',
+    tag: '🇩🇪 독일 · 프랑크푸르트',
+    note: '10박 11일 · 동계훈련 캠프',
+    nights: '10박 11일',
+    badges: ['유럽식 전술 트레이닝', '지역 클럽 연습경기', '분데스리가 관람', '선수단 식단'],
+    lead: '유럽 축구의 중심에서 배우는 10박 11일 프랑크푸르트 캠프. 유럽식 전술 트레이닝과 지역 클럽 연습경기, 분데스리가 경기 관람을 연계해 축구 지능과 경기 경험을 함께 키웁니다.',
+    highlights: [
+      '유럽식 전술 트레이닝 세션 (현지 코치)',
+      '지역 클럽 연습경기 매칭 (4~6경기)',
+      '분데스리가 경기 관람 연계 (일정 확인 후 확정)',
+      '프랑크푸르트 공항 픽업 · 전 일정 셔틀'
+    ],
+    specs: [
+      ['지역', '독일 헤센 · 프랑크푸르트'],
+      ['일정', '10박 11일 · 12월~2월 중 희망 일정 협의'],
+      ['구장', '천연·인조잔디 유럽식 트레이닝 센터'],
+      ['숙소', '프랑크푸르트 인근 팀 전용 숙소 (2~4인실)'],
+      ['식단', '선수단 식사 3식 포함 · 한식 메뉴 병행'],
+      ['연습경기', '4~6경기 · 지역 클럽 연습경기 매칭'],
+      ['트레이닝', '유럽식 전술 트레이닝 세션 포함 (현지 코치)'],
+      ['관람', '분데스리가 경기 관람 연계 (경기 일정 확인 후 확정)'],
+      ['포함', '구장 사용료 · 숙소 · 3식 · 연습경기 매칭 · 전술 트레이닝 · 경기 관람 · 공항 픽업 및 전 일정 셔틀 · 인솔 매니저'],
+      ['불포함', '항공권 · 여행자 보험 · 개인 용품 · 자유 일정 비용']
     ]
   }
 };
@@ -1796,6 +2017,7 @@ const PRODUCTS = {
   }
 };
 Object.keys(AUCTIONS).forEach(k => { PRODUCTS[k] = AUCTIONS[k]; });
+Object.keys(CAMPS).forEach(k => { PRODUCTS[k] = CAMPS[k]; });
 
 /* ---------------- team qty ---------------- */
 const TEAM_PRICES = { kit: 47000, ball: 310000, sock: 138000, tape: 69000 };
@@ -1885,7 +2107,12 @@ function openDetail(id) {
   h += '<h3 class="d-title">' + p.title + '</h3>';
   h += '<p class="d-lead">' + p.lead + '</p>';
 
-  if (p.kind === 'auction') {
+  if (p.kind === 'camp') {
+    h += '<div class="d-price-row"><div><small style="display:block;font-size:11.5px;font-weight:700;color:var(--muted);">팀 맞춤 견적</small><span class="d-price">견적 문의</span></div><span class="d-stock">' + p.nights + '<br>팀 인원·시기별 산출</span></div>';
+    h += '<div class="d-sec"><h4>캠프 하이라이트</h4><ul class="d-list">' + p.highlights.map(x => '<li>' + x + '</li>').join('') + '</ul></div>';
+    h += '<div class="d-sec"><h4>캠프 상세</h4>' + specTable(p.specs) + '</div>';
+    h += '<div class="d-actions"><button class="btn gold" onclick="closeOverlay(\'detailBg\'); openCampInquiry(\'' + id + '\')">팀 전지훈련 문의하기</button></div>';
+  } else if (p.kind === 'auction') {
     const st = BIDS[id];
     h += '<div class="d-price-row"><div><small style="display:block;font-size:11.5px;font-weight:700;color:var(--muted);">현재가</small><span class="d-price">' + won(st.price) + '</span></div><span class="d-stock">' + p.endsLabel + ' 마감<br>시작가 ' + won(p.price) + '</span></div>';
     h += '<div class="d-sec"><h4>경매 현황</h4><div class="d-auction-box">' +
@@ -1939,7 +2166,9 @@ function openInquiry(title, desc) {
   document.getElementById('inquiryTitle').textContent = inquiryCtx.title;
   document.getElementById('inquiryDesc').textContent = inquiryCtx.desc || '연락처와 희망 요일을 남기시면 연결 담당자가 확인 후 안내드려요.';
   document.getElementById('inquiryToast').classList.remove('show');
-  document.getElementById('mNote').value = '';
+  var noteEl = document.getElementById('mNote');
+  noteEl.value = '';
+  noteEl.rows = 2;
   openOverlay('inquiryBg');
 }
 function sendInquiry() {
@@ -1950,6 +2179,15 @@ function sendInquiry() {
   lsSet('pitch_inq_' + Date.now(), JSON.stringify({ title, contact, note, at: new Date().toISOString() }));
   document.getElementById('inquiryToast').classList.add('show');
   setTimeout(() => { closeOverlay('inquiryBg'); toast('접수 완료! 확인 후 연락드릴게요.'); }, 900);
+}
+function openCampInquiry(id) {
+  const p = CAMPS[id];
+  if (!p) return;
+  openInquiry('팀 전지훈련 문의 — ' + p.title + ' (' + p.nights + ')',
+    p.tag + ' · ' + p.nights + '. 팀명·인원·희망 시기를 요청사항에 남겨주시면 일정과 견적을 안내드려요.');
+  var noteEl = document.getElementById('mNote');
+  noteEl.rows = 4;
+  noteEl.value = '팀명: \n인원(학년/성별): \n희망 시기: \n출발 지역: ';
 }
 function openTeamQuote() {
   const lines = Object.keys(TEAM_QTY).filter(k => TEAM_QTY[k] > 0)
